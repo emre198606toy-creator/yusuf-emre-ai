@@ -1,0 +1,22 @@
+{
+  "name": "yusuf-emre-ai",
+  "version": "0.6.0",
+  "private": true,
+  "description": "3-6 yaş için ebeveyn kontrollü okul öncesi öğrenme uygulaması",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-sqlite3": "^0.9.15",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "openai": "^4.77.0"
+  }
+}

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: yusuf-emre-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MODEL
+        value: gpt-4.1-mini
+      - key: PARENT_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
