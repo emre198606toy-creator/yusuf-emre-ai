@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Yusuf Emre AI",
-  "short_name": "Yusuf AI",
-  "description": "Ebeveyn kontrollü okul öncesi öğrenme ve keşif uygulaması",
+  "name": "Yusuf Emre Keşif Dünyası",
+  "short_name": "Keşif Dünyası",
+  "description": "Yusuf Emre için oyun, öğrenme ve keşif dünyası",
   "lang": "tr",
   "start_url": "/",
   "scope": "/",
