@@ -1,0 +1,12 @@
+{
+  "name": "kesif-dunyasi-android",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/app": "9.0.3",
+    "@capacitor/core": "9.2.1",
+    "@capacitor-community/text-to-speech": "9.0.1"
+  },
+  "devDependencies": { "@capacitor/cli": "9.2.1" }
+}
