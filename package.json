@@ -1,8 +1,8 @@
 {
-  "name": "yusuf-emre-ai",
+  "name": "yusuf-emre-kesif-dunyasi",
   "version": "1.0.0",
   "private": true,
-  "description": "3-6 yaş için ebeveyn kontrollü okul öncesi öğrenme uygulaması",
+  "description": "Yusuf Emre Keşif Dünyası - çocuklar için keşif ve öğrenme uygulaması",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
