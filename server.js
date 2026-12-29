@@ -107,7 +107,8 @@ app.use(session({
   store: new SQLiteStore({ db: "sessions.sqlite", dir: __dirname }),
   cookie: { httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production", maxAge: 2 * 60 * 60 * 1000 }
 }));
-app.use(express.static(path.join(__dirname, "public")));
+// Güncel çocuk uygulaması depo kökündeki tek dosyadır; eski public klasörü kullanılmaz.
+app.get("/", (req, res) => res.sendFile(path.join(__dirname, "index.html")));
 
 function parentOnly(req, res, next) {
   if (!req.session || req.session.parent !== true) return res.status(401).json({ error: "Ebeveyn girişi gerekli." });
