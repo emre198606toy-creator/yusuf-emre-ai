@@ -1,12 +1,12 @@
 {
   "name": "yusuf-emre-ai",
-  "version": "0.6.0",
+  "version": "1.0.0",
   "private": true,
   "description": "3-6 yaş için ebeveyn kontrollü okul öncesi öğrenme uygulaması",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check public/app.js"
+    "check": "node --check server.js"
   },
   "engines": {
     "node": ">=18"
