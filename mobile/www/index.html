@@ -1,19 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="tr">
-<head><script>
-/* Android WebView'de sesli anlatım yok: telefonun kendi seslendirmesine bağlanır. */
-(function(){
- const tts=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.TextToSpeech;
- if(!tts||window.speechSynthesis)return;
- window.SpeechSynthesisUtterance=function(t){this.text=t;this.lang='tr-TR';this.rate=1;this.pitch=1};
- window.speechSynthesis={
-  speak(u){tts.speak({text:String(u.text),lang:u.lang,rate:u.rate,pitch:u.pitch}).then(()=>u.onend&&u.onend()).catch(()=>u.onerror&&u.onerror())},
-  cancel(){tts.stop().catch(()=>{})},pause(){this.cancel()},resume(){},getVoices(){return []}
- };
-})();
-</script>
-
+<head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Yusuf Emre Keşif Dünyası</title>
 <style>
@@ -558,7 +546,7 @@ const cats=Object.keys(data), ids=['child','setup','login','parent'];let activeC
   }
  } catch(e) {}
 })();
-function rewardData(){let r;try{r=JSON.parse(localStorage.getItem('yRewards'))}catch(e){}r=r&&typeof r==='object'?r:{};r.stars=Number(r.stars)||0;r.trophies=Array.isArray(r.trophies)?r.trophies:[];r.badges=Array.isArray(r.badges)?r.badges:[];return r}
+function rewardData(){try{return JSON.parse(localStorage.getItem('yRewards'))||{stars:0,trophies:[],badges:[]}}catch(e){return {stars:0,trophies:[],badges:[]}}}
 function saveReward(r){localStorage.setItem('yRewards',JSON.stringify(r));renderRewards()}
 
 // Günlük giriş hediyeleri: her takvim gününde bir kez; 15 ödülden sonra döngü başlar.
@@ -1915,93 +1903,6 @@ body.ref-home-active{position:fixed!important;inset:0!important;width:100vw!impo
 body.ref-home-active #referenceHome{display:block!important;position:relative!important;inset:auto!important;flex:0 0 auto!important;width:min(100vw,calc(100dvh * 688 / 460))!important;height:auto!important;max-width:1100px!important;max-height:100dvh!important;aspect-ratio:688/460!important;margin:0 auto!important;overflow:hidden!important}
 body.ref-home-active #referenceHome .reference-art{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center center!important}
 </style>
-<style>body.magaza .magaza-gizle{display:none!important}
-</style>
-<script>
-/* Mağaza modu: true = bitmemiş kısımlar gizlenir. Hiçbir şey silinmez. */
-const MAGAZA_MODU=true;
-(function(){
- function gizle(el){if(el)el.classList.add('magaza-gizle')}
- function yaz(el,m){if(el&&el.textContent!==m)el.textContent=m}
- function uygula(){
-  document.querySelectorAll('section.panel>h3').forEach(h=>{if(h.textContent.includes('Ebeveyn Premium'))gizle(h.parentElement)});
-  document.querySelectorAll('button.mic,#voiceStatus,#founderPanel,#feedbackPanel').forEach(gizle);
-  gizle(document.getElementById('allowMic')?.closest('label'));
-  document.querySelectorAll('p.muted').forEach(p=>{if(p.textContent.includes('Sesli arama gizlilik'))gizle(p)});
-  document.querySelectorAll('input[placeholder*="öyle"]').forEach(i=>i.placeholder=i.placeholder.replace('Söyle veya yaz','Yaz').replace('söyle veya yaz','yaz'));
-  document.querySelectorAll('button[onclick="parentGate()"]').forEach(b=>{if(b.textContent.includes('Kurucu'))b.textContent='🔒 Ebeveyn bölümü'});
-  document.querySelectorAll('.tip').forEach(t=>{if(t.textContent.includes('Güvenli keşif'))yaz(t,'Güvenli keşif: İçerikler çevrimdışı çalışır. Yıldızlar ve ebeveyn ayarları bu cihazda saklanır.')});
- }
- if(MAGAZA_MODU){
-  document.body.classList.add('magaza');uygula();
-  new MutationObserver(uygula).observe(document.body,{childList:true,subtree:true});
- }
- /* İki Türkiye düğmesi farklı ekran açıyor; adları ayrıldı. */
- const t=document.querySelector('button[onclick="openTurkeyDiscovery()"]');
- if(t){t.innerHTML='<span>🗺️</span>Şehirler ve yerler';t.title=t.ariaLabel='Şehirler ve yerler'}
- /* Android geri tuşu: bir bölümden ana ekrana döner, ana ekranda uygulamadan çıkar. */
- let derinde=false;
- window.addEventListener('click',ev=>{
-  const b=ev.target.closest&&ev.target.closest('[onclick]');if(!b)return;
-  const oc=b.getAttribute('onclick');
-  if(!derinde&&/^(ref(?!Nav\(0)|open|parentGate)/.test(oc)){derinde=true;history.pushState({ic:1},'')}
- },true);
- window.addEventListener('popstate',()=>{
-  if(!derinde)return;derinde=false;
-  if(window.speechSynthesis)speechSynthesis.cancel();
-  document.querySelectorAll('#favoritesPanel,#privacyModal,#languagePanel').forEach(el=>el.classList.add('hidden'));
-  const ev=document.querySelector('[onclick="refNav(0,home)"]');if(ev)ev.click();else home();
- });
-})();
-</script>
-<style id="dikey-duzen">
-#dikeyAna{display:none}
-@media (orientation:portrait){
- #referenceHome .reference-art,#referenceHome .ref-hotspot{display:none!important}
- #referenceHome #dikeyAna{display:block!important;position:fixed;inset:0;z-index:5;overflow-y:auto;padding:14px 12px 24px;background:linear-gradient(180deg,#0b6fa8,#8fd6e8 45%,#e9f7d9);font-family:inherit}
- .dk-ust{display:flex;align-items:center;gap:10px;color:#fff}
- .dk-ust canvas{width:60px;height:60px;border-radius:50%;border:3px solid #ffd54a;flex:none}
- .dk-ust b{display:block;font-size:17px}.dk-ust small{font-size:14px;color:#ffe27a;font-weight:800}
- .dk-yas{margin-left:auto;background:#e14b3b;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-weight:900;font-size:12px;text-align:center}
- #dikeyAna h1{color:#fff;text-align:center;font-size:27px;margin:12px 0;text-shadow:0 2px 4px #0006}
- .dk-arac{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
- .dk-izgara{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
- #dikeyAna button{border:3px solid #fff;border-radius:18px;color:#fff;font:800 13px/1.2 inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:8px 4px;box-shadow:0 4px 8px #0003}
- .dk-arac button{background:#0d4f80;min-height:58px;font-size:11px!important}.dk-arac span{font-size:21px}
- .dk-izgara button{min-height:100px}.dk-izgara span{font-size:38px}
- header.reference-header .brand-line br,header.reference-header .header-tools,header.reference-header .player-badge{display:none!important}
- header.reference-header{min-height:0!important;height:auto!important;padding:4px 8px!important}
- header.reference-header .brand-line{min-height:0!important;margin:0!important}
- header.reference-header .brand-line h1{font-size:19px!important;margin:6px 0!important}
- header.reference-header .brand-line>:not(h1){display:none!important}
- header.reference-header::before,header.reference-header::after{display:none!important}
-}
-</style>
-<script>
-(function(){
- const home=document.getElementById('referenceHome');if(!home)return;
- const kutu=(e,ad,renk,i)=>`<button type="button" data-i="${i}" style="background:${renk}"><span>${e}</span>${ad}</button>`;
- /* [simge, ad, renk, yatay ekrandaki aynı düğmenin komutu] */
- const liste=[
- ['🇹🇷','Türkiye’yi Keşfet','#d33c3c',"refNav(3,openTurkeyExplorer)"],['📚','Masallar','#7a45c4',"refNav(2,openStoryLibrary)"],['🎮','Mini Oyunlar','#e07b16',"refNav(1,openMiniGames)"],
- ['🎨','Boyama ve Tasarım','#d4409a',"refNav(4,startColoringStudio)"],['📸','Fotoğraf Macerası','#8547b8',"refNav(4,openPhotoAdventure)"],['🦁','Hayvanlar ve Doğa','#3c9a46',"refCategory('Hayvanlar')"],
- ['🚜','İş Makineleri','#2477bd',"refCategory('Araçlar')"],['🪐','Uzay','#27479b',"refCategory('Uzay')"],['🍎','Meyveler ve Besinler','#5a9e2f',"refCategory('Doğa')"],
- ['🔤','Harfler ve Sayılar','#c2458f',"refCategory('Sayılar')"],['📖','Kitaplar','#c9731d',"refNav(2,openStoryLibrary)"],['👩‍🚒','Meslekler','#2b86a8',"refOpen(openFutureMe)"],
- ['♻️','Geri Dönüşüm','#2f8f5b',"refCategory('Doğa')"],['🔬','Bilim Deneyleri','#1f8f9c',"refCategory('Bilim')"],['🎬','Çizgi Kahramanlar','#c4871a',"refCategory('Çizgi Film Kahramanları')"]];
- const arac=[['🌐','Dil',"toggleLanguagePanel()"],['🔒','Ebeveyn',"refOpen(parentGate)"],['📊','Başarılar',"refScroll('myProgressPanel')"],['🎁','Ödüller',"refScroll('dailyRewardPanel')"]];
- const komut=arac.map(a=>a[2]).concat(liste.map(l=>l[3]));
- const d=document.createElement('div');d.id='dikeyAna';
- d.innerHTML='<div class="dk-ust"><canvas width="120" height="120"></canvas><div><b>Yusuf Emre</b><small id="dkPuan"></small></div><span class="dk-yas">3–6<br>Yaş</span></div><h1>Yusuf Emre<br>Keşif Dünyası</h1><div class="dk-arac">'+arac.map((a,i)=>kutu(a[0],a[1],'#0d4f80',i)).join('')+'</div><div class="dk-izgara">'+liste.map((l,i)=>kutu(l[0],l[1],l[2],i+arac.length)).join('')+'</div>';
- home.appendChild(d);
- /* Her kutu, yatay ekrandaki asıl düğmeye basar; davranış aynı kalır. */
- d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const h=home.querySelector('.ref-hotspot[onclick="'+komut[b.dataset.i]+'"]');if(h)h.click()});
- const img=home.querySelector('.reference-art');
- const ciz=()=>{const k=img.naturalWidth/688;d.querySelector('canvas').getContext('2d').drawImage(img,14*k,16*k,60*k,60*k,0,0,120,120)};
- img.complete?ciz():img.addEventListener('load',ciz);
- const puan=()=>{let s=0;try{s=rewardData().stars}catch(e){}const t='⭐ '+s+' Yıldız',el=d.querySelector('#dkPuan');if(el.textContent!==t)el.textContent=t};
- puan();setInterval(puan,1000);
-})();
-</script>
 </body></html>
 <style id="crisp-responsive-home-v3">
 /* The reference artwork is a low-resolution picture; keep it as a design reference, not as the rendered UI. */
