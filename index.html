@@ -546,7 +546,7 @@ const cats=Object.keys(data), ids=['child','setup','login','parent'];let activeC
   }
  } catch(e) {}
 })();
-function rewardData(){try{return JSON.parse(localStorage.getItem('yRewards'))||{stars:0,trophies:[],badges:[]}}catch(e){return {stars:0,trophies:[],badges:[]}}}
+function rewardData(){let r;try{r=JSON.parse(localStorage.getItem('yRewards'))}catch(e){}r=r&&typeof r==='object'?r:{};r.stars=Number(r.stars)||0;r.trophies=Array.isArray(r.trophies)?r.trophies:[];r.badges=Array.isArray(r.badges)?r.badges:[];return r}
 function saveReward(r){localStorage.setItem('yRewards',JSON.stringify(r));renderRewards()}
 
 // Günlük giriş hediyeleri: her takvim gününde bir kez; 15 ödülden sonra döngü başlar.
