@@ -21,9 +21,24 @@ jobs:
       - run: npx cap add android
       - run: python3 android-ayarla.py
       - run: npx cap sync android
+      # Deneme imzası her derlemede aynı kalsın: yeni APK eskisinin üstüne kurulabilsin.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: deneme-imzasi-v1
+      - name: Deneme imzasını hazırla
+        run: |
+          mkdir -p ~/.android
+          test -f ~/.android/debug.keystore || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - run: ./gradlew assembleDebug
         working-directory: mobile/android
       - uses: actions/upload-artifact@v4
         with:
           name: kesif-dunyasi-deneme-apk
           path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+      - name: İmzayı doğrula
+        run: |
+          beklenen=$(keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep -m1 'SHA256:' | sed 's/.*SHA256: *//; s/://g' | tr 'A-F' 'a-f')
+          araclar=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          gercek=$("$araclar"/apksigner verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk | grep -m1 'SHA-256 digest' | awk '{print $NF}')
+          test -n "$beklenen" && test "$beklenen" = "$gercek"
